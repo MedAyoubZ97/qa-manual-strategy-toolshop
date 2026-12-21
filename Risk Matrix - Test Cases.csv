@@ -1,0 +1,39 @@
+,,,,,,,,,,,
+,Risk-Based Test Cases & Execution Tracker,,,,,,,,,,
+,,,,,,,,,,,
+,Total Tests,Passed,Failed,Blocked,Not Run,Pass Rate %,,Priority,Count,Share %,
+,4,0,0,0,0,0.0%,,Critical,0,0.0%,
+,,,,,,,,High,0,0.0%,
+,,,,,,,,Medium,0,0.0%,
+,,,,,,,,,,,
+,Test Case ID,Risk ID,Title,User Story,Technique,Priority,Preconditions,Test Data,Steps,Expected Result,Actual Result / Status
+,TC-CART-001,NA,Cart contents displayed,Checkout – Cart Review,BVA,Critical,"- User is on home screen of Toolshop website
+- User added 1item to cart",,1. Click on shopping cart icon,"-All the items are displayed on a  table with total
+- Procede to checkout boutton present",Not Run
+,TC-CART-002,NA,Update Valid quantity,Checkout – Cart Review,Decision Table,Critical,"- User is on home screen of Toolshop website
+- User added 1item to cart",,"1. Click on shopping cart icon
+2. Change quantity from 1 to 2
+3. Observe the cart subtotal
+4. Change quantity from 2 to 0
+5. Observe the item state
+6. Change quantity from 0 to -1
+7. Observe the item state ","- the change of quantity from 1 to 2 accepted and the total price of cart updated correctly
+- The change of quantity from 2 to 0 rejected from the cart and the field value become 1
+- The change of quantity from 1 to -2 is rejected and the field value become 1",Not Run
+,TC-CART-003,NA,Delete item,Checkout – Cart Review,State Transition,Critical,"- User is on home screen of Toolshop website
+- User added 2 different items to cart",,"1. Click on shopping cart icon
+2. Click on remove item button for the first item
+3. Observe the change on cart 
+4. Click on remove item button for the second item
+5. Observe the changes","- The item deleted from the list and the cart total updated
+- The item is deleted from the list of item and the text ""The cart is empty. Nothing to display. "" appear",Not Run
+,TC-CART-004,NA,Empty cart,Checkout – Cart Review,State Transition,Critical,"- User is on home screen of Toolshop website
+- No item added to cart",,,,Not Run
+,,NA,,,Equivalence Partitioning,Critical,,,,,Not Run
+,,NA,,,Negative,Critical,,,,,Not Run
+,,NA,,,Equivalence Partitioning,Medium,,,,,Not Run
+,,NA,,,Decision Table,High,,,,,Not Run
+,,NA,,,State Transition,Medium,,,,,Not Run
+,,NA,,,BVA,Medium,,,,,Not Run
+,,NA,,,Equivalence Partitioning,Medium,,,,,Not Run
+,,NA,,,BVA,High,,,,,Not Run
