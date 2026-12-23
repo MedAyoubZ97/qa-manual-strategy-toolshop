@@ -2,9 +2,9 @@
 ,Risk-Based Test Cases & Execution Tracker,,,,,,,,,,
 ,,,,,,,,,,,
 ,Total Tests,Passed,Failed,Blocked,Not Run,Pass Rate %,,Priority,Count,Share %,
-,10,0,0,0,0,0.0%,,Critical,6,60.0%,
-,,,,,,,,High,2,20.0%,
-,,,,,,,,Medium,4,40.0%,
+,17,0,0,0,0,0.0%,,Critical,6,35.3%,
+,,,,,,,,High,2,11.8%,
+,,,,,,,,Medium,4,23.5%,
 ,,,,,,,,,,,
 ,Test Case ID,Risk ID,Title,User Story,Technique,Priority,Preconditions,Test Data,Steps,Expected Result,Actual Result / Status
 ,TC-CART-001,NA,Cart contents displayed,Checkout – Cart Review,BVA,Critical,"- User is on home screen of Toolshop website
@@ -71,5 +71,34 @@
 4. Observe the total price
 ","- The item appear on the list of cart 
 - The total change from 15% discount to normal pricing",Not Run
-,,NA,,,Equivalence Partitioning,Medium,,,,,Not Run
-,,NA,,,BVA,High,,,,,Not Run
+,TC-COUT-001,NA,Checkout as a guest user,Checkout – Sign In,Equivalence Partitioning,Medium,"- TC-CART-001
+- Guest User",,"1. Click on ""Proceed to payment"" Button
+2. Observe that redirected to Checkout page
+3. Observe that the login form is displayed as the next step in the checkout wizard. ","- email and password fields are shown
+- a login button shown",Not Run
+,TC-COUT-002,NA,Successful login on checkout,Checkout – Sign In,BVA,High,- TC-COUT-001,,"1. Fill email field with valid email
+2. Fill password field with valid password
+3. Click on ""Login"" button
+4. Observe the login state","- A message ""Hello Jane Doe, you are already logged in. You can proceed to checkout. "" appear 
+- ""Proceed to checkout"" button appear",Not Run
+,TC-COUT-003,,Checkout while logged in,Checkout – Sign In,,,"- TC-CART-001
+",,"1. Click on ""Proceed to payment"" Button
+2. Observe that redirected to Checkout page
+3. Observe the login state","- A message ""Hello Jane Doe, you are already logged in. You can proceed to checkout. "" appear 
+- ""Proceed to checkout"" button appear",
+,TC-BILL-001,,Verify all 5 required billing address fields are displayed,Checkout – Billing Address,,,"- TC-COUT-001
+- User is on the billing address step",,"1. Open the billing address step.
+2. Observe the form is displayed","Street, City, State, Country, and Postal code are all visible, labeled, and marked required.",
+,TC-BILL-002,,Submit billing address with valid mid-range values across all fields,Checkout – Billing Address,,,"- TC-COUT-001
+- User is on the billing address step",,"1. Fill all 5 fields with test data.
+2. Click on ""Proceed to checkout"" Button","Form accepts input, displays no validation errors, and advances to the next step",
+,TC-BILL-003,,Checkout blocked when all required fields are empty,Checkout – Billing Address,,,"- TC-COUT-001
+- User is on the billing address step",,"1. Leave all 5 fields blank.
+2. Click on ""Proceed to checkout"" Button","- Checkout is blocked
+- Required-field errors appear on all 5 fields.",
+,TC-BILL-004,,Checkout blocked when any required field is empty,Checkout – Billing Address,,,"- TC-COUT-001
+- User is on the billing address step","Run 5 sub-checks, blanking 1 field at a time (Street, City, State, Country, Postal).","1. Fill all fields with valid data.
+2. Clear one target field.
+3. Attempt to submit. 
+4. Repeat per field.","- Checkout blocked for each submission
+- The empty field report a required error.",
