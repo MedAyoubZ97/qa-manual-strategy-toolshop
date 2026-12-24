@@ -2,9 +2,9 @@
 ,Risk-Based Test Cases & Execution Tracker,,,,,,,,,,
 ,,,,,,,,,,,
 ,Total Tests,Passed,Failed,Blocked,Not Run,Pass Rate %,,Priority,Count,Share %,
-,17,0,0,0,0,0.0%,,Critical,6,35.3%,
-,,,,,,,,High,2,11.8%,
-,,,,,,,,Medium,4,23.5%,
+,24,0,0,0,0,0.0%,,Critical,6,25.0%,
+,,,,,,,,High,2,8.3%,
+,,,,,,,,Medium,4,16.7%,
 ,,,,,,,,,,,
 ,Test Case ID,Risk ID,Title,User Story,Technique,Priority,Preconditions,Test Data,Steps,Expected Result,Actual Result / Status
 ,TC-CART-001,NA,Cart contents displayed,Checkout – Cart Review,BVA,Critical,"- User is on home screen of Toolshop website
@@ -102,3 +102,40 @@
 3. Attempt to submit. 
 4. Repeat per field.","- Checkout blocked for each submission
 - The empty field report a required error.",
+,TC-BILL-005,,Reject or trim whitespace-only values in required fields,Checkout – Billing Address,,,"- TC-COUT-001
+- User is on the billing address step","Each field: ""     ""","1. Fill all 5 fields with spaces input
+2. Click on ""Proceed to checkout"" Button","- Checkout is blocked
+- Required-field errors appear on all 5 fields.",
+,TC-BILL-006,,Verify City field boundaries,Checkout – Billing Address,,,"- TC-COUT-001
+- User is on the billing address step","City character length : 1,40,41","1. Fill all 4 fields with valid input
+2. fill city field respectivly with character length of 1, 40 and 41
+3. Observe results","- city char lenghts of 1 and 40 are accepted
+- City char lenghts of 41 is rejected",
+,TC-BILL-007,,Verify script/HTML payloads in address fields are rejected,Checkout – Billing Address,,,"- TC-COUT-001
+- User is on the billing address step","<script>alert(1)</script>, ""><img src=x onerror=alert(1)>","1. Paste payloads into Street/City/State fields respectivly.
+2. Click on ""Proceed to checkout"" Button","- No script executes
+- Validation is rejected.",
+,TC-BILL-008,,Pre-fill for logged-in users,Checkout – Billing Address,,,"- TC-COUT-001
+- User is signed in
+- User is on the billing address step",,"1. Observe that billing adress is filled automaticlly
+2. Click on ""Proceed to checkout"" Button
+","- Billing form is filled automatically
+- Redirected to payment page",
+,TC-PAYM-001,,Verify payment method selection,Checkout – Payment (Advanced),,,"- TC-BILL-002
+- User on payment page",,"1. Click on dropdown button
+2. Observe displayed choices","- Choices displayed on dropdown menu : 
+  - Bank Transfer
+  - Cash on Delivery
+  - Credit Card
+  - Buy Now Pay Later
+  - Gift Card",
+,TC-PAYM-002,,"Successful payment with ""Bank Transfer"" option with valid payment cred",Checkout – Payment (Advanced),,,"- TC-BILL-002
+- User on payment page",,"1. Fill all field with valid input
+2. Click on ""Check Payment"" Button
+3. Click on ""Confirm"" Button",- Payment success message appear,
+,TC-PAYM-003,,"Successful payment with ""Bank Transfer"" option with invalid payment cred",Checkout – Payment (Advanced),,,"- TC-BILL-002
+- User on payment page",,"1. Fill all field with valid input
+2. Click on ""Check Payment"" Button
+3. Click on ""Confirm"" Button","- Required fields or error appear for the wrong inputs 
+
+",
